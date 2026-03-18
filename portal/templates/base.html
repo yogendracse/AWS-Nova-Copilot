@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Member Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Top Header -->
+<header class="top-header">
+  <div class="brand">
+    <span class="pf-logo">MP</span>
+    <span>Member Portal</span>
+  </div>
+  <div class="header-right">
+    <span>Club #4072 — Boston, MA</span>
+    <a href="{{ url_for('reset') }}">Reset Demo Data</a>
+  </div>
+</header>
+
+<!-- App Body -->
+<div class="app-body">
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Members</div>
+      <a href="{{ url_for('search') }}" class="{% if request.endpoint == 'search' %}active{% endif %}">
+        <span class="sidebar-icon">🔍</span> Member Search
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Quick Links</div>
+      <a href="{{ url_for('members_active') }}" class="{% if request.endpoint == 'members_active' %}active{% endif %}">Active Members</a>
+      <a href="{{ url_for('members_frozen') }}" class="{% if request.endpoint == 'members_frozen' %}active{% endif %}">Frozen</a>
+    </div>
+    {% if member is defined %}
+    <div class="sidebar-section">
+      <div class="sidebar-label">Current Member</div>
+      <a href="{{ url_for('member_profile', member_id=member.id) }}"
+         class="{% if active_tab == 'overview' %}active{% endif %}">
+        <span class="sidebar-icon">👤</span> {{ member.name.split()[0] }}
+      </a>
+    </div>
+    {% endif %}
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Copilot Debug Pane -->
+  <aside class="copilot-pane">
+    <div class="cp-header">
+      <span class="cp-dot" id="cpDot"></span>
+      <span>Copilot Debug</span>
+      <button class="cp-clear" onclick="cpClear()">Clear</button>
+    </div>
+    <div class="cp-log" id="cpLog">
+      <div class="cp-empty">Waiting for Copilot…</div>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+  // Persist cpLastId across page navigations (Nova Act navigates the browser)
+  var cpLastId = parseInt(sessionStorage.getItem('cpLastId') || '0');
+  var cpLabels = {
+    speech:   '🎤 Staff',
+    thinking: '🤖 Sonic',
+    action:   '⚡ Act',
+    result:   '✓ Result',
+    error:    '✗ Error'
+  };
+
+  function cpClear() {
+    fetch('/copilot/clear', {method: 'POST'});
+    cpLastId = 0;
+    sessionStorage.removeItem('cpLastId');
+    document.getElementById('cpLog').innerHTML = '<div class="cp-empty">Log cleared.</div>';
+  }
+
+  function cpEsc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function cpPoll() {
+    fetch('/copilot/events?since=' + cpLastId)
+      .then(function(r){ return r.json(); })
+      .then(function(data) {
+        if (!data.events || data.events.length === 0) return;
+        var log = document.getElementById('cpLog');
+        var empty = log.querySelector('.cp-empty');
+        if (empty) empty.remove();
+        data.events.forEach(function(ev) {
+          cpLastId = Math.max(cpLastId, ev.id);
+          sessionStorage.setItem('cpLastId', cpLastId);
+          var el = document.createElement('div');
+          el.className = 'cp-entry cp-' + ev.type;
+          el.innerHTML =
+            '<div class="cp-meta">' +
+              '<span class="cp-label">' + (cpLabels[ev.type] || ev.type) + '</span>' +
+              '<span class="cp-ts">' + ev.ts + '</span>' +
+            '</div>' +
+            '<span class="cp-text">' + cpEsc(ev.text) + '</span>';
+          log.appendChild(el);
+        });
+        requestAnimationFrame(function() {
+          log.scrollTop = log.scrollHeight;
+        });
+        var dot = document.getElementById('cpDot');
+        dot.className = 'cp-dot cp-dot-active';
+        clearTimeout(window._cpTimer);
+        window._cpTimer = setTimeout(function(){ dot.className = 'cp-dot'; }, 1500);
+      })
+      .catch(function(){});
+  }
+
+  setInterval(cpPoll, 250);
+</script>
+</body>
+</html>

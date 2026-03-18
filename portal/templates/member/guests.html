@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Guest Passes — {{ member.name }}{% endblock %}
+
+{% block content %}
+{% include "member_header.html" %}
+
+<div class="card">
+  <div class="card-header">Guest Pass Status</div>
+  <div class="card-body">
+    {% if member.guest_passes.eligible %}
+    <div class="guest-counter" id="guest-pass-status">
+      <div class="count-box">
+        <div class="count" id="guest-count-used">{{ member.guest_passes.used_this_cycle }}</div>
+        <div class="count-label">Used This Cycle</div>
+      </div>
+      <div style="font-size:28px; color:var(--pf-border);">|</div>
+      <div class="count-box">
+        <div class="count" style="color:#2e7d32;">∞</div>
+        <div class="count-label">Unlimited Passes</div>
+      </div>
+      <div style="margin-left:12px;">
+        <div style="font-size:13px; color:var(--pf-text-muted);">Billing cycle started</div>
+        <div style="font-size:15px; font-weight:600;">{{ member.guest_passes.billing_cycle_start }}</div>
+        <div class="badge badge-active" style="margin-top:6px;" id="guest-eligibility">Eligible — Active Pass</div>
+      </div>
+    </div>
+
+    {% if member.guest_passes.log %}
+    <h4 style="font-size:14px; color:var(--pf-purple); margin-bottom:12px;">Guest Log This Cycle</h4>
+    <table id="guest-log-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Guest Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in member.guest_passes.log %}
+        <tr>
+          <td>{{ entry.date }}</td>
+          <td>{{ entry.guest_name }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted text-sm">No guests logged this billing cycle.</p>
+    {% endif %}
+
+    {% else %}
+    <div class="empty-state" id="guest-pass-status">
+      <div class="empty-icon">🚫</div>
+      <p><strong>Guest passes not available</strong></p>
+      <p class="text-muted text-sm" style="margin-top:8px;">
+        Guest passes are a <strong>PF Black Card</strong> benefit.<br>
+        {{ member.name.split()[0] }} is on a Classic membership.
+      </p>
+      <a href="{{ url_for('member_plan', member_id=member.id) }}" class="btn btn-yellow" style="margin-top:16px;">
+        Upgrade to Black Card
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

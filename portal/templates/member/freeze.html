@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Freeze — {{ member.name }}{% endblock %}
+
+{% block content %}
+{% include "member_header.html" %}
+
+{% if success %}
+<div class="alert alert-success" id="success-banner">✓ {{ success }}</div>
+{% endif %}
+
+<!-- Freeze Status -->
+<div class="card">
+  <div class="card-header">Freeze Status</div>
+  <div class="card-body">
+    {% if member.freeze.is_frozen %}
+    <div class="freeze-status is-frozen" id="freeze-status">
+      <span class="status-icon">❄️</span>
+      <div class="status-text">
+        <strong>Membership is Frozen</strong>
+        <span>
+          {{ member.freeze.freeze_start }} through {{ member.freeze.freeze_end }}
+          — Reason: {{ member.freeze.reason or 'Member request' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Unfreeze Form -->
+    <form method="POST" action="{{ url_for('update_freeze', member_id=member.id) }}" id="unfreeze-form">
+      <input type="hidden" name="action" value="unfreeze">
+      <button type="submit" class="btn btn-primary" id="unfreeze-btn">Unfreeze Membership</button>
+    </form>
+
+    {% else %}
+    <div class="freeze-status not-frozen" id="freeze-status">
+      <span class="status-icon">✅</span>
+      <div class="status-text">
+        <strong>Membership is Active</strong>
+        <span>No freeze currently in effect.</span>
+      </div>
+    </div>
+
+    <!-- Freeze Form -->
+    <hr class="divider">
+    <h3 style="font-size:15px; color:var(--pf-purple); margin-bottom:16px;">Freeze Membership</h3>
+    <form method="POST" action="{{ url_for('update_freeze', member_id=member.id) }}" id="freeze-form">
+      <input type="hidden" name="action" value="freeze">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="start-date">Freeze Start Date</label>
+          <input type="text" name="start_date" id="start-date" placeholder="YYYY-MM-DD" required>
+        </div>
+        <div class="form-group">
+          <label for="end-date">Freeze End Date</label>
+          <input type="text" name="end_date" id="end-date" placeholder="YYYY-MM-DD" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="freeze-reason">Reason</label>
+        <select name="reason" id="freeze-reason">
+          <option value="Member request">Member request</option>
+          <option value="Medical">Medical</option>
+          <option value="Travel">Travel</option>
+          <option value="Financial hardship">Financial hardship</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-yellow" id="confirm-freeze-btn">Confirm Freeze</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

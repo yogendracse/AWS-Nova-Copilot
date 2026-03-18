@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ member.name }}{% endblock %}
+
+{% block content %}
+{% include "member_header.html" %}
+
+{% if success %}
+<div class="alert alert-success" id="success-banner">✓ {{ success }}</div>
+{% endif %}
+
+<!-- Member Details -->
+<div class="card">
+  <div class="card-header">Member Information</div>
+  <div class="card-body">
+    <div class="info-grid" id="member-details">
+      <div class="info-item">
+        <label>Full Name</label>
+        <div class="value" id="member-name">{{ member.name }}</div>
+      </div>
+      <div class="info-item">
+        <label>Account Number</label>
+        <div class="value">···{{ member.account_last4 }}</div>
+      </div>
+      <div class="info-item">
+        <label>Email Address</label>
+        <div class="value" id="member-email">{{ member.email }}</div>
+      </div>
+      <div class="info-item">
+        <label>Phone Number</label>
+        <div class="value" id="member-phone">{{ member.phone }}</div>
+      </div>
+      <div class="info-item">
+        <label>Membership Plan</label>
+        <div class="value">{{ member.plan }}</div>
+      </div>
+      <div class="info-item">
+        <label>Membership Status</label>
+        <div class="value">
+          <span class="badge {% if member.status == 'active' %}badge-active{% elif member.status == 'frozen' %}badge-frozen{% else %}badge-cancelled{% endif %}">
+            {{ member.status | capitalize }}
+          </span>
+        </div>
+      </div>
+      <div class="info-item">
+        <label>Join Date</label>
+        <div class="value">{{ member.join_date }}</div>
+      </div>
+      <div class="info-item">
+        <label>Monthly Dues</label>
+        <div class="value">${{ "%.2f" | format(member.monthly_dues) }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Contact Info -->
+<div class="card">
+  <div class="card-header">Edit Contact Information</div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('update_profile', member_id=member.id) }}" id="edit-email-form">
+      <input type="hidden" name="field" value="email">
+      <div class="form-group">
+        <label for="email-input">Email Address</label>
+        <input type="email" name="value" id="email-input" value="{{ member.email }}" placeholder="member@email.com">
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm" id="save-email-btn">Save Email</button>
+    </form>
+
+    <hr class="divider">
+
+    <form method="POST" action="{{ url_for('update_profile', member_id=member.id) }}" id="edit-phone-form">
+      <input type="hidden" name="field" value="phone">
+      <div class="form-group">
+        <label for="phone-input">Phone Number</label>
+        <input type="text" name="value" id="phone-input" value="{{ member.phone }}" placeholder="617-555-0000">
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm" id="save-phone-btn">Save Phone</button>
+    </form>
+  </div>
+</div>
+
+<!-- Interaction History -->
+{% if member.interaction_history %}
+<div class="card">
+  <div class="card-header">Interaction History</div>
+  <div class="card-body" style="padding: 0;">
+    <ul class="history-list" style="padding: 12px 20px;" id="interaction-history">
+      {% for entry in member.interaction_history %}
+      <li>
+        <span class="ts">{{ entry.timestamp }}</span>
+        <span>{{ entry.action }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Plan — {{ member.name }}{% endblock %}
+
+{% block content %}
+{% include "member_header.html" %}
+
+{% if success %}
+<div class="alert alert-success" id="success-banner">✓ {{ success }}</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-header">Membership Plan</div>
+  <div class="card-body">
+
+    <!-- Plan Comparison Cards -->
+    <div class="plan-cards" id="plan-options">
+      <div class="plan-card {% if member.plan == 'Classic' %}current{% endif %}" id="classic-card">
+        <div class="plan-name">Classic</div>
+        <div class="plan-price">$10<span>/mo</span></div>
+        <div class="plan-features">
+          Access to home club<br>
+          Cardio & strength equipment<br>
+          No guest privileges
+        </div>
+        {% if member.plan != 'Classic' %}
+        <form method="POST" action="{{ url_for('update_plan', member_id=member.id) }}" id="downgrade-form" style="margin-top:14px;">
+          <input type="hidden" name="plan" value="Classic">
+          <div class="confirm-box">
+            <h4>⚠ Downgrade to Classic</h4>
+            <p>Monthly dues will change from <strong>${{ "%.2f" | format(member.monthly_dues) }}</strong> to <strong>$10.00</strong>. Guest pass access will be removed.</p>
+          </div>
+          <button type="submit" class="btn btn-outline btn-sm" id="confirm-classic-btn">Confirm Downgrade</button>
+        </form>
+        {% endif %}
+      </div>
+
+      <div class="plan-card {% if member.plan == 'Black Card' %}current{% endif %}" id="black-card-card">
+        <div class="plan-name">PF Black Card</div>
+        <div class="plan-price">$24.99<span>/mo</span></div>
+        <div class="plan-features">
+          Access to all PF locations<br>
+          Bring a guest every visit<br>
+          Massage chairs + tanning<br>
+          +$49 annual fee applies
+        </div>
+        {% if member.plan != 'Black Card' %}
+        <form method="POST" action="{{ url_for('update_plan', member_id=member.id) }}" id="upgrade-form" style="margin-top:14px;">
+          <input type="hidden" name="plan" value="Black Card">
+          <div class="confirm-box">
+            <h4>Upgrade to Black Card</h4>
+            <p>Monthly dues will change from <strong>${{ "%.2f" | format(member.monthly_dues) }}</strong> to <strong>$24.99</strong>. A <strong>$49 annual fee</strong> will also apply.</p>
+          </div>
+          <button type="submit" class="btn btn-yellow btn-sm" id="confirm-upgrade-btn">Confirm Upgrade</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

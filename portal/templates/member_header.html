@@ -1,0 +1,36 @@
+<!-- Member Header Card (included in all member pages) -->
+<div class="member-header">
+  <div class="member-avatar">{{ member.photo_initials }}</div>
+  <div class="member-header-info">
+    <h1>{{ member.name }}</h1>
+    <div class="badges">
+      <span class="badge {% if member.plan == 'Black Card' %}badge-black-card{% else %}badge-classic{% endif %}">
+        {{ member.plan }}
+      </span>
+      <span class="badge {% if member.status == 'active' %}badge-active{% elif member.status == 'frozen' %}badge-frozen{% else %}badge-cancelled{% endif %}">
+        {{ member.status | capitalize }}
+      </span>
+    </div>
+  </div>
+  <div class="member-header-meta">
+    <div>Account <strong>#{{ member.account_last4 }}</strong></div>
+    <div>Member since <strong>{{ member.join_date }}</strong></div>
+    <div>Monthly dues: <strong>${{ "%.2f" | format(member.monthly_dues) }}</strong></div>
+  </div>
+</div>
+
+<!-- Tab Navigation -->
+<nav class="tab-nav">
+  <a href="{{ url_for('member_profile', member_id=member.id) }}"
+     class="{% if active_tab == 'overview' %}active{% endif %}">Overview</a>
+  <a href="{{ url_for('member_billing', member_id=member.id) }}"
+     class="{% if active_tab == 'billing' %}active{% endif %}">Billing</a>
+  <a href="{{ url_for('member_freeze', member_id=member.id) }}"
+     class="{% if active_tab == 'freeze' %}active{% endif %}">Freeze</a>
+  <a href="{{ url_for('member_plan', member_id=member.id) }}"
+     class="{% if active_tab == 'plan' %}active{% endif %}">Plan</a>
+  <a href="{{ url_for('member_guests', member_id=member.id) }}"
+     class="{% if active_tab == 'guests' %}active{% endif %}">Guest Passes</a>
+  <a href="{{ url_for('member_notes', member_id=member.id) }}"
+     class="{% if active_tab == 'notes' %}active{% endif %}">Notes</a>
+</nav>

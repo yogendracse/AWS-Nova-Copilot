@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Notes — {{ member.name }}{% endblock %}
+
+{% block content %}
+{% include "member_header.html" %}
+
+{% if success %}
+<div class="alert alert-success" id="success-banner">✓ {{ success }}</div>
+{% endif %}
+
+<!-- Add Note -->
+<div class="card">
+  <div class="card-header">Add Note</div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('add_note', member_id=member.id) }}" id="add-note-form">
+      <div class="form-group">
+        <label for="note-input">Note</label>
+        <textarea name="note" id="note-input" placeholder="Enter a note about this member…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" id="save-note-btn">Save Note</button>
+    </form>
+  </div>
+</div>
+
+<!-- Existing Notes -->
+<div class="card">
+  <div class="card-header">Notes History</div>
+  <div class="card-body" style="padding: 0;">
+    {% if member.notes %}
+    <ul class="history-list" style="padding: 12px 20px;" id="notes-list">
+      {% for note in member.notes %}
+      <li>
+        <span class="ts">{{ note.timestamp }}</span>
+        <span>{{ note.text }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty-state" id="notes-empty">
+      <div class="empty-icon">📝</div>
+      <p>No notes on file for this member.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

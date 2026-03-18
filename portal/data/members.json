@@ -1,0 +1,528 @@
+{
+  "members": [
+    {
+      "id": "PF-3345",
+      "account_last4": "3345",
+      "name": "James Park",
+      "email": "james.park@email.com",
+      "phone": "617-555-0142",
+      "plan": "Classic",
+      "monthly_dues": 10.00,
+      "status": "active",
+      "join_date": "2023-03-15",
+      "photo_initials": "JP",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "8821",
+        "card_expiry": "09/27",
+        "next_billing_date": "2026-04-01",
+        "history": [
+          {"date": "2026-03-01", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-01", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-01-01", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2025-12-01", "amount": 10.00, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": false, "used_this_cycle": 0, "billing_cycle_start": "2026-03-01", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-10 08:14", "action": "Member checked in"},
+        {"timestamp": "2026-03-03 07:52", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-6612",
+      "account_last4": "6612",
+      "name": "Maria Santos",
+      "email": "maria.santos@gmail.com",
+      "phone": "617-555-0289",
+      "plan": "Black Card",
+      "monthly_dues": 24.99,
+      "status": "active",
+      "join_date": "2021-08-22",
+      "photo_initials": "MS",
+      "billing": {
+        "card_type": "Mastercard",
+        "card_last4": "3392",
+        "card_expiry": "05/26",
+        "next_billing_date": "2026-04-17",
+        "history": [
+          {"date": "2026-03-17", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-17", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-01-17", "amount": 49.00, "description": "Annual fee", "status": "Paid"},
+          {"date": "2026-01-17", "amount": 24.99, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": true, "used_this_cycle": 3, "billing_cycle_start": "2026-03-17", "log": [
+        {"date": "2026-03-14", "guest_name": "Carlos Santos"},
+        {"date": "2026-03-08", "guest_name": "Lucia Mendez"},
+        {"date": "2026-03-02", "guest_name": "Carlos Santos"}
+      ]},
+      "notes": [{"timestamp": "2026-02-10 10:30", "text": "Member requested info on personal training packages."}],
+      "interaction_history": [
+        {"timestamp": "2026-03-14 17:45", "action": "Member checked in with guest Carlos Santos"},
+        {"timestamp": "2026-03-08 18:02", "action": "Member checked in with guest Lucia Mendez"},
+        {"timestamp": "2026-03-02 07:30", "action": "Member checked in with guest Carlos Santos"}
+      ]
+    },
+    {
+      "id": "PF-9901",
+      "account_last4": "9901",
+      "name": "David Kim",
+      "email": "david.kim@outlook.com",
+      "phone": "617-555-0371",
+      "plan": "Black Card",
+      "monthly_dues": 24.99,
+      "status": "active",
+      "join_date": "2020-11-05",
+      "photo_initials": "DK",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "7743",
+        "card_expiry": "12/27",
+        "next_billing_date": "2026-04-05",
+        "history": [
+          {"date": "2026-03-05", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-05", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-01-05", "amount": 49.00, "description": "Annual fee", "status": "Paid"},
+          {"date": "2026-01-05", "amount": 24.99, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": true, "used_this_cycle": 1, "billing_cycle_start": "2026-03-05", "log": [
+        {"date": "2026-03-12", "guest_name": "Jenny Park"}
+      ]},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-15 06:45", "action": "Member checked in"},
+        {"timestamp": "2026-03-12 06:50", "action": "Member checked in with guest Jenny Park"},
+        {"timestamp": "2026-03-08 07:10", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-7788",
+      "account_last4": "7788",
+      "name": "Sarah Chen",
+      "email": "sarah.chen@gmail.com",
+      "phone": "617-555-0418",
+      "plan": "Classic",
+      "monthly_dues": 10.00,
+      "status": "active",
+      "join_date": "2022-01-10",
+      "photo_initials": "SC",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "5512",
+        "card_expiry": "03/28",
+        "next_billing_date": "2026-04-10",
+        "history": [
+          {"date": "2026-03-10", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-10", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-01-10", "amount": 10.00, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": false, "used_this_cycle": 0, "billing_cycle_start": "2026-03-10", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-13 17:30", "action": "Member checked in"},
+        {"timestamp": "2026-03-06 18:15", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-1122",
+      "account_last4": "1122",
+      "name": "Mike Johnson",
+      "email": "mike.j@yahoo.com",
+      "phone": "617-555-0503",
+      "plan": "Classic",
+      "monthly_dues": 10.00,
+      "status": "active",
+      "join_date": "2024-06-01",
+      "photo_initials": "MJ",
+      "billing": {
+        "card_type": "Mastercard",
+        "card_last4": "2298",
+        "card_expiry": "11/26",
+        "next_billing_date": "2026-04-01",
+        "history": [
+          {"date": "2026-03-01", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-01", "amount": 10.00, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": false, "used_this_cycle": 0, "billing_cycle_start": "2026-03-01", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-11 05:55", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-5567",
+      "account_last4": "5567",
+      "name": "Jennifer Johnson",
+      "email": "jennifer.johnson@email.com",
+      "phone": "617-555-0591",
+      "plan": "Black Card",
+      "monthly_dues": 24.99,
+      "status": "active",
+      "join_date": "2019-04-20",
+      "photo_initials": "JJ",
+      "billing": {
+        "card_type": "Amex",
+        "card_last4": "1004",
+        "card_expiry": "08/27",
+        "next_billing_date": "2026-04-20",
+        "history": [
+          {"date": "2026-03-20", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-20", "amount": 24.99, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": true, "used_this_cycle": 5, "billing_cycle_start": "2026-03-20", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-15 16:10", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-8834",
+      "account_last4": "8834",
+      "name": "Carlos Rodriguez",
+      "email": "c.rodriguez@gmail.com",
+      "phone": "617-555-0644",
+      "plan": "Black Card",
+      "monthly_dues": 24.99,
+      "status": "frozen",
+      "join_date": "2021-02-14",
+      "photo_initials": "CR",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "6631",
+        "card_expiry": "06/27",
+        "next_billing_date": "2026-05-14",
+        "history": [
+          {"date": "2026-02-14", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-01-14", "amount": 24.99, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": true, "freeze_start": "2026-03-14", "freeze_end": "2026-05-13", "reason": "Medical"},
+      "guest_passes": {"eligible": true, "used_this_cycle": 0, "billing_cycle_start": "2026-03-14", "log": []},
+      "notes": [{"timestamp": "2026-03-14 11:00", "text": "Member froze for medical reason — knee surgery recovery."}],
+      "interaction_history": [
+        {"timestamp": "2026-03-14 11:00", "action": "Membership frozen through 2026-05-13 — Medical"}
+      ]
+    },
+    {
+      "id": "PF-2244",
+      "account_last4": "2244",
+      "name": "Aisha Williams",
+      "email": "aisha.w@gmail.com",
+      "phone": "617-555-0712",
+      "plan": "Classic",
+      "monthly_dues": 10.00,
+      "status": "active",
+      "join_date": "2023-09-05",
+      "photo_initials": "AW",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "9920",
+        "card_expiry": "04/28",
+        "next_billing_date": "2026-04-05",
+        "history": [
+          {"date": "2026-03-05", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-05", "amount": 10.00, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": false, "used_this_cycle": 0, "billing_cycle_start": "2026-03-05", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-14 06:30", "action": "Member checked in"},
+        {"timestamp": "2026-03-12 06:45", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-4456",
+      "account_last4": "4456",
+      "name": "Tom Park",
+      "email": "tom.park@email.com",
+      "phone": "617-555-0788",
+      "plan": "Black Card",
+      "monthly_dues": 24.99,
+      "status": "active",
+      "join_date": "2022-07-18",
+      "photo_initials": "TP",
+      "billing": {
+        "card_type": "Mastercard",
+        "card_last4": "4477",
+        "card_expiry": "10/26",
+        "next_billing_date": "2026-04-18",
+        "history": [
+          {"date": "2026-03-18", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-18", "amount": 24.99, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": true, "used_this_cycle": 2, "billing_cycle_start": "2026-03-18", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-15 17:20", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-6789",
+      "account_last4": "6789",
+      "name": "Lisa Anderson",
+      "email": "lisa.anderson@email.com",
+      "phone": "617-555-0801",
+      "plan": "Classic",
+      "monthly_dues": 10.00,
+      "status": "cancelled",
+      "join_date": "2020-03-12",
+      "photo_initials": "LA",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "1133",
+        "card_expiry": "01/25",
+        "next_billing_date": null,
+        "history": [
+          {"date": "2026-01-12", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2025-12-12", "amount": 10.00, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": false, "used_this_cycle": 0, "billing_cycle_start": null, "log": []},
+      "notes": [{"timestamp": "2026-02-01 09:00", "text": "Member cancelled — moving out of state."}],
+      "interaction_history": [
+        {"timestamp": "2026-02-01 09:00", "action": "Membership cancelled — member request"}
+      ]
+    },
+    {
+      "id": "PF-1199",
+      "account_last4": "1199",
+      "name": "Robert Chen",
+      "email": "robert.chen@gmail.com",
+      "phone": "617-555-0855",
+      "plan": "Black Card",
+      "monthly_dues": 24.99,
+      "status": "active",
+      "join_date": "2018-11-30",
+      "photo_initials": "RC",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "8890",
+        "card_expiry": "07/28",
+        "next_billing_date": "2026-04-30",
+        "history": [
+          {"date": "2026-03-30", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-28", "amount": 24.99, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": true, "used_this_cycle": 8, "billing_cycle_start": "2026-03-30", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-15 05:30", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-3378",
+      "account_last4": "3378",
+      "name": "Amanda Martinez",
+      "email": "amanda.m@email.com",
+      "phone": "617-555-0922",
+      "plan": "Classic",
+      "monthly_dues": 10.00,
+      "status": "active",
+      "join_date": "2024-01-08",
+      "photo_initials": "AM",
+      "billing": {
+        "card_type": "Mastercard",
+        "card_last4": "6654",
+        "card_expiry": "02/27",
+        "next_billing_date": "2026-04-08",
+        "history": [
+          {"date": "2026-03-08", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-08", "amount": 10.00, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": false, "used_this_cycle": 0, "billing_cycle_start": "2026-03-08", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-10 18:00", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-7723",
+      "account_last4": "7723",
+      "name": "Kevin O'Brien",
+      "email": "kevin.obrien@gmail.com",
+      "phone": "617-555-0967",
+      "plan": "Black Card",
+      "monthly_dues": 24.99,
+      "status": "active",
+      "join_date": "2021-05-17",
+      "photo_initials": "KO",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "2211",
+        "card_expiry": "09/26",
+        "next_billing_date": "2026-04-17",
+        "history": [
+          {"date": "2026-03-17", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-17", "amount": 24.99, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": true, "used_this_cycle": 4, "billing_cycle_start": "2026-03-17", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-14 06:00", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-9988",
+      "account_last4": "9988",
+      "name": "Stephanie Lee",
+      "email": "steph.lee@outlook.com",
+      "phone": "617-555-1011",
+      "plan": "Classic",
+      "monthly_dues": 10.00,
+      "status": "frozen",
+      "join_date": "2023-07-22",
+      "photo_initials": "SL",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "7788",
+        "card_expiry": "06/28",
+        "next_billing_date": "2026-05-22",
+        "history": [
+          {"date": "2026-02-22", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-01-22", "amount": 10.00, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": true, "freeze_start": "2026-03-01", "freeze_end": "2026-04-30", "reason": "Travel"},
+      "guest_passes": {"eligible": false, "used_this_cycle": 0, "billing_cycle_start": "2026-03-22", "log": []},
+      "notes": [{"timestamp": "2026-03-01 10:00", "text": "Frozen for travel — extended work trip abroad."}],
+      "interaction_history": [
+        {"timestamp": "2026-03-01 10:00", "action": "Membership frozen through 2026-04-30 — Travel"}
+      ]
+    },
+    {
+      "id": "PF-4412",
+      "account_last4": "4412",
+      "name": "Marcus Thompson",
+      "email": "m.thompson@gmail.com",
+      "phone": "617-555-1088",
+      "plan": "Black Card",
+      "monthly_dues": 24.99,
+      "status": "active",
+      "join_date": "2019-09-03",
+      "photo_initials": "MT",
+      "billing": {
+        "card_type": "Mastercard",
+        "card_last4": "5543",
+        "card_expiry": "11/27",
+        "next_billing_date": "2026-04-03",
+        "history": [
+          {"date": "2026-03-03", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-03", "amount": 24.99, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": true, "used_this_cycle": 6, "billing_cycle_start": "2026-03-03", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-15 17:55", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-5534",
+      "account_last4": "5534",
+      "name": "Rachel Kim",
+      "email": "rachel.kim@email.com",
+      "phone": "617-555-1144",
+      "plan": "Classic",
+      "monthly_dues": 10.00,
+      "status": "active",
+      "join_date": "2024-11-15",
+      "photo_initials": "RK",
+      "billing": {
+        "card_type": "Visa",
+        "card_last4": "3319",
+        "card_expiry": "05/29",
+        "next_billing_date": "2026-04-15",
+        "history": [
+          {"date": "2026-03-15", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-15", "amount": 10.00, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": false, "used_this_cycle": 0, "billing_cycle_start": "2026-03-15", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-15 08:30", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-8891",
+      "account_last4": "8891",
+      "name": "Patrick Walsh",
+      "email": "p.walsh@gmail.com",
+      "phone": "617-555-1201",
+      "plan": "Classic",
+      "monthly_dues": 10.00,
+      "status": "active",
+      "join_date": "2025-02-01",
+      "photo_initials": "PW",
+      "billing": {
+        "card_type": "Mastercard",
+        "card_last4": "8867",
+        "card_expiry": "08/28",
+        "next_billing_date": "2026-04-01",
+        "history": [
+          {"date": "2026-03-01", "amount": 10.00, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-01", "amount": 10.00, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": false, "used_this_cycle": 0, "billing_cycle_start": "2026-03-01", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-13 19:00", "action": "Member checked in"}
+      ]
+    },
+    {
+      "id": "PF-2267",
+      "account_last4": "2267",
+      "name": "Diana Patel",
+      "email": "diana.patel@gmail.com",
+      "phone": "617-555-1288",
+      "plan": "Black Card",
+      "monthly_dues": 24.99,
+      "status": "active",
+      "join_date": "2020-06-10",
+      "photo_initials": "DP",
+      "billing": {
+        "card_type": "Amex",
+        "card_last4": "4422",
+        "card_expiry": "03/27",
+        "next_billing_date": "2026-04-10",
+        "history": [
+          {"date": "2026-03-10", "amount": 24.99, "description": "Monthly dues", "status": "Paid"},
+          {"date": "2026-02-10", "amount": 24.99, "description": "Monthly dues", "status": "Paid"}
+        ]
+      },
+      "freeze": {"is_frozen": false, "freeze_start": null, "freeze_end": null, "reason": null},
+      "guest_passes": {"eligible": true, "used_this_cycle": 2, "billing_cycle_start": "2026-03-10", "log": []},
+      "notes": [],
+      "interaction_history": [
+        {"timestamp": "2026-03-15 12:30", "action": "Member checked in"}
+      ]
+    }
+  ]
+}

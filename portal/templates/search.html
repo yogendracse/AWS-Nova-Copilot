@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Member Search{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Member Search</h1>
+
+<form class="search-form" method="GET" action="{{ url_for('search') }}" id="search-form">
+  <input
+    type="text"
+    name="q"
+    id="search-input"
+    class="search-input"
+    value="{{ query }}"
+    placeholder="Search by name, account #, or phone number…"
+    autocomplete="off"
+    autofocus
+  >
+  <button type="submit" class="btn btn-primary" id="search-btn">Search</button>
+  {% if query %}
+    <a href="{{ url_for('search') }}" class="btn btn-outline">Clear</a>
+  {% endif %}
+</form>
+
+{% if query or list_title is defined %}
+  {% if results %}
+  <div class="card">
+    <div class="card-header">
+      {% if list_title is defined %}
+        {{ list_title }} — {{ results | length }} member{{ 's' if results | length != 1 }}
+      {% else %}
+        {{ results | length }} result{{ 's' if results | length != 1 }} for "{{ query }}"
+      {% endif %}
+    </div>
+    <table id="search-results-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Account #</th>
+          <th>Plan</th>
+          <th>Status</th>
+          <th>Member Since</th>
+          <th>Phone</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in results %}
+        <tr id="result-{{ m.id }}">
+          <td><strong>{{ m.name }}</strong></td>
+          <td>···{{ m.account_last4 }}</td>
+          <td>
+            <span class="badge {% if m.plan == 'Black Card' %}badge-black-card{% else %}badge-classic{% endif %}">
+              {{ m.plan }}
+            </span>
+          </td>
+          <td>
+            <span class="badge {% if m.status == 'active' %}badge-active{% elif m.status == 'frozen' %}badge-frozen{% else %}badge-cancelled{% endif %}">
+              {{ m.status | capitalize }}
+            </span>
+          </td>
+          <td>{{ m.join_date }}</td>
+          <td>{{ m.phone }}</td>
+          <td>
+            <a href="{{ url_for('member_profile', member_id=m.id) }}" class="btn btn-primary btn-sm" id="open-{{ m.id }}">
+              Open
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">🔍</div>
+    {% if list_title is defined %}
+      <p>No members found in <strong>{{ list_title }}</strong>.</p>
+    {% else %}
+      <p>No members found for "<strong>{{ query }}</strong>"</p>
+    {% endif %}
+  </div>
+  {% endif %}
+{% else %}
+  <div class="empty-state">
+    <div class="empty-icon">👥</div>
+    <p>Enter a member's name, account number, or phone number to get started.</p>
+  </div>
+{% endif %}
+{% endblock %}
